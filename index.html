@@ -104,7 +104,9 @@ h3{font-size:clamp(29px,2.45vw,38px);margin-bottom:16px;text-wrap:balance}
 .links a{color:var(--focus);text-decoration-color:currentColor}
 .links a:hover{color:var(--ink)}
 .writing h3{font:480 clamp(29px,2.7vw,41px)/1.13 var(--serif);letter-spacing:-.04em;min-height:2.26em}
-#writing>.links{margin-top:28px}
+.writing-heading{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:6px 16px;margin-bottom:32px}
+.writing-heading h2,.writing-heading .links{margin:0}
+.writing-heading a{white-space:nowrap}
 #archive{padding-bottom:0;border:0}
 .rows a{grid-template-columns:37% 1fr 20px;gap:20px;padding:25px 0}
 .rows small{grid-area:1/2;font-size:16px;letter-spacing:-.015em}
@@ -146,6 +148,8 @@ nav a{font-size:16px;gap:7px}
 .floor span{width:20px;height:20px;font-size:9px}
 section{padding:33px 0 42px}
 h2{font-size:clamp(28px,7.3vw,35px);margin-bottom:23px}
+.writing-heading{margin-bottom:23px}
+.writing-heading a{font-size:14px}
 h3{font-size:27px;margin-bottom:11px}
 .writing h3{min-height:0}
 .pair,.writing{gap:36px}
@@ -578,7 +582,10 @@ try { if(localStorage.getItem('ds-profile-theme')==='night') document.documentEl
     </div>
   </section>
   <section id="writing">
-    <h2>Writing</h2>
+    <div class="writing-heading">
+      <h2>Writing</h2>
+      <div class="links"><a href="https://danielfschmidt.substack.com/">Visit my Substack&nbsp;<svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+    </div>
     <div class="writing">
       <article>
         <h3><a href="https://danielfschmidt.substack.com/p/if-my-job-is-taste-how-do-i-get-better">If my job is taste, how do I get better at it?&nbsp;<svg aria-hidden="true"><use href="#arrow"/></svg></a></h3>
@@ -589,7 +596,6 @@ try { if(localStorage.getItem('ds-profile-theme')==='night') document.documentEl
         <p>I spent years drawing maps of how software creates value. Now that I can build just about anything, I’m less sure than ever what’s worth building.</p>
       </article>
     </div>
-    <div class="links"><a href="https://danielfschmidt.substack.com/">Read on Substack&nbsp;<svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
   </section>
   <section id="archive">
     <h2>Previous incarnations</h2>
