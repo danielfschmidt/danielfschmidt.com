@@ -48,7 +48,7 @@ dd{font-size:clamp(34px,5vw,56px);font-weight:540;letter-spacing:-.055em;line-he
 .day i{width:37%;max-width:31px;border-radius:2px 2px 0 0;background:var(--blue)}
 .day i+i{background:var(--second)}
 .day small{color:var(--sub);font-size:12px;white-space:nowrap;position:absolute;top:calc(100% + 9px)}
-.day:nth-child(1) small{left:0}.day:last-child small{right:0}
+#days.dense .day:first-child small{left:0}#days.dense .day:last-child small{right:0}
 #tip{pointer-events:none;position:absolute;top:0;transform:translateX(-50%);padding:8px 12px;background:var(--ink);color:var(--paper);border-radius:5px;font-size:13px;line-height:1.55;white-space:pre-line;z-index:2}
 .empty{color:var(--sub);font-size:15px;padding:26px 0;line-height:1.5}
 #chart>.empty{display:grid;place-items:center;height:100%;background:var(--soft);padding:12px;text-align:center;margin-left:-42px;border-radius:7px}
@@ -95,7 +95,7 @@ dt{font-size:13px}h2{font-size:21px}.key{gap:9px;font-size:12px}#chart{height:14
 <section id="activity"><div class="line"><h2>Daily activity</h2><div class="key"><span>Pageviews</span><span>Outbound clicks</span></div></div>
 <div id="chart"><p class="empty">Loading activity…</p></div></section>
 <div class="columns">
-<section><div class="line"><h2>Where people click</h2><select id="filter" aria-label="Filter clicks"><option>Outbound</option><option>On site</option><option>All clicks</option><option>Projects</option><option>Writing</option><option>Profiles</option><option>Archive</option><option>Bio</option></select></div><div id="clicks"></div></section>
+<section><div class="line"><h2>Where people click</h2><select id="filter" aria-label="Filter clicks"><option>All clicks</option><option>Outbound</option><option>On site</option><option>Projects</option><option>Writing</option><option>Profiles</option><option>Archive</option><option>Bio</option></select></div><div id="clicks"></div></section>
 <section><div class="line"><h2>Where visits start</h2></div><div id="sources"></div></section>
 </div>
 <details><summary>How the numbers work</summary>
@@ -152,6 +152,7 @@ function chart(days){
     el('span',line,new Intl.NumberFormat('en-US',{notation:'compact'}).format(i*step))
   }
   const bars=el('div',box);bars.id='days'
+  if(days.length>7)bars.className='dense'
   const tip=el('div',box);tip.id='tip';tip.hidden=true
   const ticks=Math.min(days.length,innerWidth<600?4:7)
   const labels=new Set(Array.from({length:ticks},(_,i)=>Math.round(i*(days.length-1)/Math.max(1,ticks-1))))
