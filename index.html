@@ -664,5 +664,65 @@ theme.onclick = () => {
   labelTheme()
 }
 </script>
+<script>
+(() => {
+  if (location.origin !== 'https://danielfschmidt.com' || navigator.webdriver || navigator.globalPrivacyControl ||
+      navigator.doNotTrack === '1' || /bot\b|crawler|spider|preview|headless/i.test(navigator.userAgent)) return
+  const targets = {"https://stigsim.protocol-institute.org/|":"stigsim","https://stigsim.protocol-institute.org/|art":"stigsim-art","https://stigsim.protocol-institute.org/maze|":"maze","https://github.com/Protocol-Institute/stigsim|":"repo","https://tastebook.me/|":"taste","https://tastebook.me/|art":"taste-art","https://messagemarshall.com/|":"marshall","https://github.com/danielfschmidt/open-taste|":"open","https://tastebook.me/dan|":"profile","https://danielfschmidt.substack.com/p/if-my-job-is-taste-how-do-i-get-better|":"essay","https://danielfschmidt.substack.com/p/searching-for-my-next-map|":"map","https://danielfschmidt.substack.com/|writing":"publication","https://danielfschmidt.substack.com/|":"substack","https://github.com/danielfschmidt|":"github","https://www.linkedin.com/in/danielfschmidt/|":"linkedin","https://x.com/danielfschmidt|":"x","https://mixpanel.com/blog/doubleloop-joins-mixpanel/|":"acquired","https://mixpanel.com/content/messy-middle-value-architecture/|":"manifesto","https://blog.doubleloop.app/|":"blog","https://ribbonfarm.com/author/danschmidt/|":"ribbon","https://productlogic.org/|":"logic","https://mazestructure.com/|":"structure","#projects|":"projects","#writing|":"writing","#archive|":"archive","#projects|floor":"floor1","#writing|floor":"floor2","#archive|floor":"floor3","#top|":"top","#main|":"main","theme|":"theme"}
+  const send = body => {
+    fetch('https://br-blue-cell-boq9j1w0-traffic.compute.c-11.us-east-2.aws.neon.tech/event', {method:'POST',body,keepalive:true,credentials:'omit',referrerPolicy:'no-referrer'}).catch(()=>{})
+  }
+  const excluded = () => {
+    try { return localStorage.getItem('ds-ignore') === 'yes' } catch { return false }
+  }
+  const touch = () => {
+    try {
+      const now = Date.now(), prev = Number(localStorage.getItem('ds-last'))
+      localStorage.setItem('ds-last',String(now))
+      return !prev || now - prev >= 1800000
+    } catch { return true }
+  }
+  function source(){
+    let host = ''
+    try { host = new URL(document.referrer).hostname } catch {}
+    if (!host) return 'direct'
+    if (host === location.hostname) return 'self'
+    for (const [name, rule] of Object.entries({
+      x: /(^|\.)(t\.co|twitter\.com|x\.com)$/,
+      linkedin: /(^|\.)(linkedin\.com|lnkd\.in)$/,
+      substack: /(^|\.)substack\.com$/,
+      search: /(^|\.)(google\.[a-z.]+|bing\.com|duckduckgo\.com|search\.yahoo\.com)$/,
+      github: /(^|\.)github\.com$/,
+      reddit: /(^|\.)(reddit\.com|redd\.it)$/,
+      hn: /^news\.ycombinator\.com$/,
+      ai: /(^|\.)(chatgpt\.com|claude\.ai|perplexity\.ai)$/
+    })) if (rule.test(host)) return name
+    return 'other'
+  }
+  let counted = false
+  function view(){
+    if (counted || document.visibilityState !== 'visible' || excluded()) return
+    counted = true
+    send((touch() ? 'start:' : 'view:') + source())
+  }
+  function activate(event){
+    if (!event.isTrusted || event.button !== (event.type==='auxclick' ? 1 : 0) || excluded()) return
+    const a = event.target.closest('a,button#theme')
+    if (!a) return
+    const place = a.classList.contains('floor') ? 'floor' : a.classList.contains('art') ? 'art' :
+      a.closest('#writing') && a.getAttribute('href')==='https://danielfschmidt.substack.com/' ? 'writing' : ''
+    const key = targets[(a.id==='theme'?'theme':a.getAttribute('href'))+'|'+place]
+    if (!key) return
+    view()
+    touch()
+    send('click:'+key)
+  }
+  document.addEventListener('visibilitychange', view)
+  window.addEventListener('pageshow', e=>{ if(e.persisted) counted=false; view() })
+  document.addEventListener('click',activate,true)
+  document.addEventListener('auxclick',activate,true)
+  view()
+})()
+</script>
 </body>
 </html>
