@@ -148,6 +148,10 @@ h3{font-size:clamp(29px,2.45vw,38px);margin-bottom:16px;text-wrap:balance}
 .writing-heading{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:6px 16px;margin-bottom:32px}
 .writing-heading h2,.writing-heading .links{margin:0}
 .writing-heading a{white-space:nowrap}
+.writing-guide{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 20px;padding:20px clamp(16px,2.5vw,32px);border-left:3px solid var(--focus);background:color-mix(in srgb,var(--focus) 6%,var(--paper))}
+.writing-guide h3{min-height:0;margin:0;font:550 clamp(23px,2vw,30px)/1.16 'DM Sans',sans-serif}
+.writing-guide .links{margin:0}
+.writing-guide .links a{font-weight:700}
 #archive{padding-bottom:0;border:0}
 .rows a{grid-template-columns:37% 1fr 20px;gap:20px;padding:25px 0}
 .rows small{grid-area:1/2;font-size:16px;letter-spacing:-.015em}
@@ -193,6 +197,7 @@ h2{font-size:clamp(28px,7.3vw,35px);margin-bottom:23px}
 .writing-heading a{font-size:14px}
 h3{font-size:27px;margin-bottom:11px}
 .writing h3{min-height:0}
+.writing-guide{flex-direction:column;align-items:flex-start}
 .pair,.writing{gap:36px}
 .art{margin-bottom:19px}
 }
@@ -636,6 +641,10 @@ try { if(localStorage.getItem('ds-profile-theme')==='night') document.documentEl
         <h3><a href="https://danielfschmidt.substack.com/p/searching-for-my-next-map">Searching for My Next Map&nbsp;<svg aria-hidden="true"><use href="#arrow"/></svg></a></h3>
         <p>I spent years drawing maps of how software creates value. Now that I can build just about anything, I’m less sure than ever what’s worth building.</p>
       </article>
+      <aside class="writing-guide" aria-labelledby="guide-title">
+        <h3 id="guide-title">How I write and think</h3>
+        <div class="links"><a href="https://github.com/danielfschmidt/writing/blob/main/WRITING.md">Read my writing.md on github<svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+      </aside>
     </div>
   </section>
   <section id="archive">
